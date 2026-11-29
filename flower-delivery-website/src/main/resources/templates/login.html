@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Login | Petal & Bloom</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments/header :: header}"></div><main class="auth-wrap"><form class="auth-card" th:action="@{/login}" method="post">
+  <p class="eyebrow">WELCOME BACK</p><h1>Login to your account</h1>
+  <p class="alert" th:if="${param.error}">Invalid username or password.</p><p class="success" th:if="${param.registered}">Account created. Please log in.</p><p class="success" th:if="${param.logout}">You have been logged out.</p>
+  <label>Username<input name="username" required autocomplete="username"></label>
+  <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+  <button class="btn btn-dark full" type="submit">Login</button><p class="form-foot">New here? <a th:href="@{/register}">Create an account</a></p>
+</form></main></body></html>

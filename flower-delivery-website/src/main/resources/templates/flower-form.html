@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Manage Flower | Petal & Bloom</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments/header :: header}"></div><main class="auth-wrap"><form class="auth-card" th:object="${flower}" th:action="${flower.id == null} ? @{/admin/flowers} : @{/admin/flowers/{id}(id=${flower.id})}" method="post">
+  <p class="eyebrow">INVENTORY</p><h1 th:text="${flower.id == null ? 'Add a flower' : 'Edit flower'}">Flower</h1>
+  <label>Flower name<input th:field="*{name}" required></label>
+  <label>Description<textarea th:field="*{description}" rows="3" required></textarea></label>
+  <label>Price (₹)<input type="number" step="0.01" min="0.01" th:field="*{price}" required></label>
+  <label>Category<input th:field="*{category}" required></label>
+  <label>Image URL<input th:field="*{imageUrl}" placeholder="https://..."></label>
+  <label>Stock<input type="number" min="0" th:field="*{stock}" required></label>
+  <label class="check-label"><input type="checkbox" th:field="*{featured}"> Show on home page</label>
+  <button class="btn btn-dark full" type="submit">Save flower</button>
+</form></main></body></html>

@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Flower Details | Petal & Bloom</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments/header :: header}"></div>
+<main class="page-wrap"><div class="detail-layout">
+  <img class="detail-image" th:src="${flower.imageUrl}" th:alt="${flower.name}">
+  <div class="detail-copy"><p class="eyebrow" th:text="${flower.category}">Category</p><h1 th:text="${flower.name}">Flower</h1><p class="detail-price" th:text="|₹${flower.price}|">₹899</p><p th:text="${flower.description}">Description</p><p class="stock" th:text="|${flower.stock} bouquets available|">Available</p>
+    <form th:action="@{/cart/add/{id}(id=${flower.id})}" method="post"><button class="btn btn-dark" type="submit" th:disabled="${flower.stock == 0}">Add to cart</button></form>
+    <a class="text-link" th:href="@{/flowers}">← Back to flowers</a>
+  </div>
+</div></main><footer>© 2026 Petal & Bloom</footer></body></html>

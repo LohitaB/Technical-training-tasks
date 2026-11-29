@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Your Cart | Petal & Bloom</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments/header :: header}"></div><main class="page-wrap narrow">
+  <p class="eyebrow">YOUR SELECTION</p><h1>Your flower cart</h1>
+  <div th:if="${#maps.isEmpty(items)}" class="empty-state">Your cart is waiting for something beautiful. <a th:href="@{/flowers}">Shop flowers</a></div>
+  <div th:unless="${#maps.isEmpty(items)}">
+    <div class="cart-row" th:each="entry : ${items}"><img th:src="${entry.key.imageUrl}" th:alt="${entry.key.name}"><div class="cart-name"><h3 th:text="${entry.key.name}">Flower</h3><p th:text="|Quantity: ${entry.value}|">Quantity</p></div><strong th:text="|₹${entry.key.price.multiply(T(java.math.BigDecimal).valueOf(entry.value))}|">₹899</strong><form th:action="@{/cart/remove/{id}(id=${entry.key.id})}" method="post"><button class="remove-btn">Remove</button></form></div>
+    <div class="cart-total"><span>Total</span><strong th:text="|₹${total}|">₹0</strong></div>
+    <a class="btn btn-dark full" th:href="@{/checkout}">Continue to checkout</a>
+  </div>
+</main></body></html>

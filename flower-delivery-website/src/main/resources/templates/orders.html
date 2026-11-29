@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>My Orders | Petal & Bloom</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments/header :: header}"></div><main class="page-wrap narrow"><p class="eyebrow">YOUR FLOWER MOMENTS</p><h1>My orders</h1>
+  <div class="order-card" th:each="order : ${orders}"><div class="order-top"><strong th:text="|Order #${order.id}|">Order</strong><span class="status" th:text="${order.status}">PLACED</span></div><p th:text="${order.itemsSummary}">Items</p><p th:text="${order.deliveryAddress}">Address</p><div class="order-top"><small th:text="${#temporals.format(order.createdAt, 'dd MMM yyyy, hh:mm a')}">Date</small><strong th:text="|₹${order.total}|">₹0</strong></div></div>
+  <p class="empty-state" th:if="${#lists.isEmpty(orders)}">You have not placed an order yet. <a th:href="@{/flowers}">Browse flowers</a></p>
+</main></body></html>

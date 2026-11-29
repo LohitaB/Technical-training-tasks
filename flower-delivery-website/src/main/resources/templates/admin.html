@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admin | Petal & Bloom</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments/header :: header}"></div><main class="page-wrap"><p class="eyebrow">STORE MANAGEMENT</p><div class="section-heading"><h1>Admin dashboard</h1><a class="btn btn-dark" th:href="@{/admin/flowers/new}">Add a flower +</a></div>
+  <h2>Flower inventory</h2><div class="admin-table"><div class="admin-row admin-head"><span>Flower</span><span>Category</span><span>Price</span><span>Stock</span><span>Actions</span></div>
+  <div class="admin-row" th:each="flower : ${flowers}"><span th:text="${flower.name}">Name</span><span th:text="${flower.category}">Category</span><span th:text="|₹${flower.price}|">Price</span><span th:text="${flower.stock}">Stock</span><span class="action-links"><a th:href="@{/admin/flowers/{id}/edit(id=${flower.id})}">Edit</a><form th:action="@{/admin/flowers/{id}/delete(id=${flower.id})}" method="post"><button class="remove-btn">Delete</button></form></span></div></div>
+  <h2 class="sub-heading">Recent orders</h2><div class="order-card" th:each="order : ${orders}"><div class="order-top"><strong th:text="|Order #${order.id} · ${order.customerName}|">Order</strong><span th:text="|₹${order.total}|">Total</span></div><p th:text="${order.itemsSummary}">Items</p><small th:text="${order.customerUsername}">Customer</small></div>
+</main></body></html>

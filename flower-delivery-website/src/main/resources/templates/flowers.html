@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Shop Flowers | Petal & Bloom</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments/header :: header}"></div>
+<main class="page-wrap">
+  <div class="page-title"><p class="eyebrow">THE FLOWER SHOP</p><h1>Find your perfect bouquet</h1><p>From little gestures to grand celebrations.</p></div>
+  <form class="search-form" th:action="@{/flowers}" method="get"><input type="search" name="q" th:value="${query}" placeholder="Search flowers or category..."><button class="btn btn-dark">Search</button></form>
+  <div class="product-grid">
+    <article class="product-card" th:each="flower : ${flowers}">
+      <a th:href="@{/flowers/{id}(id=${flower.id})}"><img class="product-image" th:src="${flower.imageUrl}" th:alt="${flower.name}"></a>
+      <div class="product-info"><p class="product-category" th:text="${flower.category}">Category</p><h3 th:text="${flower.name}">Name</h3><p class="description" th:text="${flower.description}">Description</p>
+        <div class="product-bottom"><strong th:text="|₹${flower.price}|">₹899</strong><form th:action="@{/cart/add/{id}(id=${flower.id})}" method="post"><button class="btn-small" type="submit" th:disabled="${flower.stock == 0}" th:text="${flower.stock == 0 ? 'Out of stock' : 'Add to cart +'}">Add</button></form></div>
+      </div>
+    </article>
+  </div>
+  <p class="empty-state" th:if="${#lists.isEmpty(flowers)}">No flowers found. Try another search.</p>
+</main><footer>© 2026 Petal & Bloom</footer></body></html>

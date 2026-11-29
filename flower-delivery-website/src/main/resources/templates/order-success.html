@@ -1,0 +1,4 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Order Placed | Petal & Bloom</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><div th:replace="~{fragments/header :: header}"></div><main class="success-wrap"><div class="success-icon">✓</div><p class="eyebrow">THANK YOU FOR YOUR ORDER</p><h1>A little happiness is on its way.</h1><p>Your order number is <strong th:text="${orderId}">1</strong>. We appreciate you choosing Petal & Bloom.</p><a class="btn btn-dark" th:href="@{/orders}">View my orders</a></main></body></html>
