@@ -1,0 +1,10 @@
+<nav class="nav" th:fragment="nav">
+ <a class="brand" href="/">orbit<span>.</span></a>
+ <div class="navlinks">
+  <a href="/">Feed</a><a href="/search">Discover</a><a href="/notifications">Notifications</a>
+  <a sec:authorize="hasRole('ADMIN')" href="/admin">Admin</a>
+  <a sec:authorize="isAuthenticated()" th:href="@{/users/{u}(u=${#authentication.name})}">Profile</a>
+  <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post"><button class="linkbtn">Log out</button></form>
+  <a sec:authorize="isAnonymous()" href="/login">Log in</a>
+ </div>
+</nav>

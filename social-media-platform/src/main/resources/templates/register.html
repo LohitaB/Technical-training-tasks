@@ -1,0 +1,5 @@
+<!doctype html><html xmlns:th="http://www.thymeleaf.org"><head><title>Join Orbit</title><link rel="stylesheet" href="/css/app.css"></head><body class="auth-bg"><div class="auth-card"><a class="brand" href="/">orbit<span>.</span></a><p class="eyebrow">FIND YOUR PEOPLE</p><h1>Create your space.</h1><p class="muted">A few details and you’re in.</p><form th:action="@{/register}" th:object="${form}" method="post">
+<label>Display name</label><input th:field="*{displayName}" required><label>Username</label><input th:field="*{username}" required><small class="error" th:errors="*{username}"></small>
+<label>Email</label><input type="email" th:field="*{email}" required><small class="error" th:errors="*{email}"></small>
+<label>Password</label><input type="password" th:field="*{password}" required minlength="8"><small class="error" th:errors="*{password}"></small>
+<button class="btn full">Create account</button></form><p class="muted center">Already a member? <a href="/login">Log in</a></p></div></body></html>
