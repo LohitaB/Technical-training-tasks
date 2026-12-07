@@ -1,29 +1,19 @@
-package parkinglot;
-
-import java.time.LocalDateTime;
+package com.example.lru;
 
 public class Main {
     public static void main(String[] args) {
-        ParkingLot lot = new ParkingLot(new HourlyPricing());
+        LRUCache cache = new LRUCache(2);
 
-        ParkingFloor f0 = new ParkingFloor(0);
-        f0.addSpot(new ParkingSpot("0-B1", VehicleType.BIKE));
-        f0.addSpot(new ParkingSpot("0-C1", VehicleType.CAR));
-        f0.addSpot(new ParkingSpot("0-C2", VehicleType.CAR));
-        f0.addSpot(new ParkingSpot("0-T1", VehicleType.TRUCK));
-        lot.addFloor(f0);
+        cache.put(1, 10);
+        cache.put(2, 20);
+        System.out.println("After put(1,10), put(2,20): " + cache.getUsageOrder());
 
-        System.out.println("Free spots: " + lot.availableSpots());
+        System.out.println("get(1) = " + cache.get(1));
+        System.out.println("After get(1): " + cache.getUsageOrder());
 
-        Ticket t1 = lot.park(new Vehicle("TN37-1234", VehicleType.CAR));
-        Ticket t2 = lot.park(new Vehicle("TN37-9999", VehicleType.BIKE));
-        System.out.println("Car  -> spot " + t1.getSpot().getId() + ", ticket " + t1.getId());
-        System.out.println("Bike -> spot " + t2.getSpot().getId() + ", ticket " + t2.getId());
-        System.out.println("Free spots: " + lot.availableSpots());
-
-        // simulate 2h 30m stay -> billed 3 hours
-        double fee = lot.unpark(t1.getId(), LocalDateTime.now().plusHours(2).plusMinutes(30));
-        System.out.println("Car fee: Rs." + fee);
-        System.out.println("Free spots: " + lot.availableSpots());
+        cache.put(3, 30);
+        System.out.println("After put(3,30): " + cache.getUsageOrder());
+        System.out.println("get(2) = " + cache.get(2) + " (2 was evicted)");
+        System.out.println("get(3) = " + cache.get(3));
     }
 }
